@@ -1,0 +1,40 @@
+;<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<h2> cadastro</h2>
+
+<input type="text" id="nome" placeholder="nome">
+<input type="number" ondblclick="idade" placeholder="idade">
+<input type="text" id="curso" placeholder="curso">
+
+<button onclick="enviar()"> Enviar</button>
+
+<script>
+function Enviar () {
+
+    const dados = {
+        nome:document.getElementByld("nome").value,
+        idade:document.getElementById("idade").value,
+        curso:document.getElementById("curso").value
+    };
+
+    fetch ("https://script.google.com/macros/s/AKfycbzVrSYdIGGP4v2ZTySiYB8R9qtFIf78vjzq9WxBIdfVl_sY9VdvT_mbE3mEJ0sGXtzr/exec
+        method:"POST",
+        body: JSON.stringify(dados)
+    })
+    .then(res=> res.text())
+    .then(resposta =>{
+        alert("Dadosenviados!");
+        console.log(resposta);
+    });
+}
+</script>
+</body>
+
+</html>
